@@ -1,0 +1,797 @@
+/* =========================================================
+  GTK 3
+  ========================================================= */
+
+/* ---------------------------------------------------------
+   01. Palette
+--------------------------------------------------------- */
+
+@define-color bg               #171A1C;
+@define-color bg_deep          #111315;
+@define-color surface          #1E2224;
+@define-color surface_1        #262B2D;
+@define-color surface_2        #2D3335;
+@define-color surface_3        #353B3D;
+
+@define-color border_subtle    #353B3D;
+@define-color border           #454D50;
+@define-color border_strong    #545D60;
+
+@define-color hover            #303638;
+@define-color active           #3A4244;
+@define-color selected         #3A4244;
+
+@define-color text_primary     #CDD2D3;
+@define-color text_secondary   #A1A9AB;
+@define-color text_muted       #777F82;
+@define-color text_disabled    #626A6D;
+
+@define-color platinum         #E5E9E9;
+
+@define-color success          #A1A9AB;
+@define-color warning          #CDD2D3;
+@define-color error            #E5E9E9;
+@define-color info             #777F82;
+
+/* ---------------------------------------------------------
+   02. Global
+--------------------------------------------------------- */
+
+* {
+  color: @text_primary;
+  outline-color: @text_secondary;
+  text-shadow: none;
+  box-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+*:disabled {
+  color: @text_disabled;
+}
+
+window,
+.background,
+.view,
+.view text,
+viewport,
+scrolledwindow,
+placessidebar,
+.sidebar,
+.sidebar view {
+  color: @text_primary;
+  background-color: @bg;
+}
+
+window:backdrop {
+  color: @text_secondary;
+  background-color: @bg;
+}
+
+/* ---------------------------------------------------------
+   03. Window decorations
+--------------------------------------------------------- */
+
+decoration {
+  background-color: @bg;
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+decoration:backdrop {
+  background-color: @bg;
+  border-color: @border_subtle;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------
+   04. Headerbar and titlebar
+--------------------------------------------------------- */
+
+headerbar,
+.titlebar {
+  color: @text_primary;
+  background-color: @bg;
+  border: none;
+  border-bottom: 1px solid @border_subtle;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 38px;
+  padding: 0 6px;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+  color: @text_secondary;
+  background-color: @bg;
+  border-bottom-color: @border_subtle;
+}
+
+headerbar label,
+.titlebar label {
+  color: @text_primary;
+}
+
+headerbar .subtitle {
+  color: @text_muted;
+}
+
+headerbar button,
+.titlebar button {
+  color: @text_secondary;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+headerbar button:hover,
+.titlebar button:hover {
+  color: @platinum;
+  background-color: @hover;
+}
+
+headerbar button:active,
+.titlebar button:active {
+  color: @platinum;
+  background-color: @active;
+}
+
+/* ---------------------------------------------------------
+   05. Buttons
+--------------------------------------------------------- */
+
+button {
+  color: @text_primary;
+  background-color: @bg;
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  padding: 5px 10px;
+}
+
+button:hover {
+  color: @platinum;
+  background-color: @hover;
+  border-color: @border;
+}
+
+button:active {
+  color: @platinum;
+  background-color: @active;
+  border-color: @border;
+}
+
+button:checked {
+  color: @platinum;
+  background-color: @selected;
+  border-color: @border;
+}
+
+button:disabled {
+  color: @text_disabled;
+  background-color: @bg;
+  border-color: @border_subtle;
+}
+
+button:backdrop {
+  background-color: @bg;
+}
+
+button.suggested-action {
+  color: @bg;
+  background-color: @platinum;
+  border-color: @platinum;
+}
+
+button.suggested-action:hover {
+  color: @bg;
+  background-color: @text_primary;
+  border-color: @text_primary;
+}
+
+button.suggested-action:active {
+  color: @bg;
+  background-color: @text_secondary;
+  border-color: @text_secondary;
+}
+
+button.destructive-action {
+  color: @text_primary;
+  background-color: @bg;
+  border-color: @border;
+}
+
+/* ---------------------------------------------------------
+   06. Entries and inputs
+--------------------------------------------------------- */
+
+entry,
+spinbutton,
+combobox entry {
+  color: @text_primary;
+  background-color: @bg;
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+  box-shadow: none;
+  caret-color: @platinum;
+  padding: 5px 7px;
+}
+
+entry:hover,
+spinbutton:hover {
+  border-color: @border;
+}
+
+entry:focus,
+spinbutton:focus,
+combobox entry:focus {
+  color: @text_primary;
+  background-color: @bg;
+  border-color: @text_secondary;
+  box-shadow: inset 0 0 0 1px @border_subtle;
+}
+
+entry:disabled,
+spinbutton:disabled {
+  color: @text_disabled;
+  background-color: @bg;
+  border-color: @border_subtle;
+}
+
+entry selection,
+textview text selection {
+  color: @bg;
+  background-color: @text_secondary;
+}
+
+/* ---------------------------------------------------------
+   07. Checkbuttons and radiobuttons
+--------------------------------------------------------- */
+
+check,
+radio {
+  color: @text_secondary;
+  background-color: @bg;
+  border: 1px solid @border;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+check:hover,
+radio:hover {
+  color: @platinum;
+  background-color: @hover;
+  border-color: @border_strong;
+}
+
+check:checked,
+radio:checked {
+  color: @bg;
+  background-color: @platinum;
+  border-color: @platinum;
+}
+
+check:indeterminate {
+  color: @bg;
+  background-color: @text_secondary;
+  border-color: @text_secondary;
+}
+
+check:disabled,
+radio:disabled {
+  color: @text_disabled;
+  background-color: @bg;
+  border-color: @border_subtle;
+}
+
+/* ---------------------------------------------------------
+   08. Switches
+--------------------------------------------------------- */
+
+switch {
+  color: @text_secondary;
+  background-color: @bg;
+  border: 1px solid @border;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+switch slider {
+  background-color: @text_secondary;
+  border: 1px solid @border;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+switch:checked {
+  background-color: @active;
+  border-color: @text_secondary;
+}
+
+switch:checked slider {
+  background-color: @platinum;
+  border-color: @platinum;
+}
+
+switch:disabled {
+  opacity: 0.5;
+}
+
+/* ---------------------------------------------------------
+   09. Menubars and menus
+--------------------------------------------------------- */
+
+menubar {
+  color: @text_primary;
+  background-color: @bg;
+  border: none;
+  border-bottom: 1px solid @border_subtle;
+  border-radius: 0;
+}
+
+menubar > menuitem {
+  color: @text_secondary;
+  background-color: @bg;
+  border-radius: 0;
+  padding: 5px 8px;
+}
+
+menubar > menuitem:hover {
+  color: @platinum;
+  background-color: @hover;
+}
+
+menu,
+.menu,
+.context-menu {
+  color: @text_primary;
+  background-color: @bg;
+  border: 1px solid @border;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px;
+}
+
+menuitem {
+  color: @text_primary;
+  background-color: @bg;
+  border-radius: 0;
+  padding: 5px 8px;
+}
+
+menuitem:hover,
+menuitem:selected {
+  color: @platinum;
+  background-color: @hover;
+}
+
+menuitem:disabled {
+  color: @text_disabled;
+}
+
+menu separator {
+  background-color: @border_subtle;
+  min-height: 1px;
+}
+
+/* ---------------------------------------------------------
+   10. Popovers
+--------------------------------------------------------- */
+
+popover,
+popover.background {
+  color: @text_primary;
+  background-color: @bg;
+  border: 1px solid @border;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px;
+}
+
+popover > * {
+  color: @text_primary;
+  background-color: @bg;
+}
+
+popover modelbutton {
+  color: @text_primary;
+  background-color: @bg;
+  border-radius: 0;
+  padding: 6px 8px;
+}
+
+popover modelbutton:hover {
+  color: @platinum;
+  background-color: @hover;
+}
+
+popover separator {
+  background-color: @border_subtle;
+}
+
+/* ---------------------------------------------------------
+   11. Comboboxes and dropdowns
+--------------------------------------------------------- */
+
+combobox button {
+  color: @text_primary;
+  background-color: @bg;
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+}
+
+combobox button:hover {
+  color: @platinum;
+  background-color: @hover;
+  border-color: @border;
+}
+
+combobox arrow {
+  color: @text_secondary;
+}
+
+/* ---------------------------------------------------------
+   12. Tooltips
+--------------------------------------------------------- */
+
+tooltip,
+tooltip.background {
+  color: @text_primary;
+  background-color: @bg;
+  border: 1px solid @border;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 7px;
+}
+
+tooltip label {
+  color: @text_primary;
+}
+
+/* ---------------------------------------------------------
+   13. Sliders
+--------------------------------------------------------- */
+
+scale trough {
+  background-color: @bg;
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+  min-height: 4px;
+  min-width: 4px;
+}
+
+scale highlight {
+  background-color: @text_secondary;
+  border: none;
+  border-radius: 0;
+}
+
+scale slider {
+  background-color: @platinum;
+  border: 1px solid @border;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 12px;
+  min-height: 12px;
+}
+
+scale slider:hover {
+  background-color: @text_primary;
+}
+
+scale:disabled {
+  opacity: 0.5;
+}
+
+/* ---------------------------------------------------------
+   14. Progress bars
+--------------------------------------------------------- */
+
+progressbar trough {
+  background-color: @bg;
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+  min-height: 6px;
+}
+
+progressbar progress {
+  background-color: @text_secondary;
+  border: none;
+  border-radius: 0;
+}
+
+/* ---------------------------------------------------------
+   15. Scrollbars
+--------------------------------------------------------- */
+
+scrollbar {
+  background-color: @bg;
+  border: none;
+  border-radius: 0;
+}
+
+scrollbar trough {
+  background-color: @bg;
+  border: none;
+  border-radius: 0;
+}
+
+scrollbar slider {
+  background-color: @border;
+  border: none;
+  border-radius: 0;
+  min-width: 5px;
+  min-height: 5px;
+}
+
+scrollbar slider:hover {
+  background-color: @text_muted;
+}
+
+scrollbar slider:active {
+  background-color: @text_secondary;
+}
+
+scrollbar.left slider,
+scrollbar.right slider {
+  min-width: 5px;
+}
+
+scrollbar.top slider,
+scrollbar.bottom slider {
+  min-height: 5px;
+}
+
+/* ---------------------------------------------------------
+   16. Separators and frames
+--------------------------------------------------------- */
+
+separator {
+  background-color: @border_subtle;
+  min-width: 1px;
+  min-height: 1px;
+}
+
+frame > border {
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------
+   17. Views and text
+--------------------------------------------------------- */
+
+view,
+.view,
+textview,
+textview text {
+  color: @text_primary;
+  background-color: @bg;
+}
+
+treeview {
+  color: @text_primary;
+  background-color: @bg;
+}
+
+treeview:selected,
+.view:selected,
+.view:selected:focus {
+  color: @platinum;
+  background-color: @selected;
+}
+
+treeview:hover {
+  background-color: @hover;
+}
+
+textview text {
+  caret-color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   18. Lists and rows
+--------------------------------------------------------- */
+
+list,
+listbox {
+  color: @text_primary;
+  background-color: @bg;
+}
+
+row {
+  color: @text_primary;
+  background-color: @bg;
+}
+
+row:hover {
+  color: @platinum;
+  background-color: @hover;
+}
+
+row:selected {
+  color: @platinum;
+  background-color: @selected;
+}
+
+row:selected label {
+  color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   19. Notebook tabs
+--------------------------------------------------------- */
+
+notebook {
+  color: @text_primary;
+  background-color: @bg;
+  border: none;
+}
+
+notebook > header {
+  color: @text_secondary;
+  background-color: @bg;
+  border: none;
+  box-shadow: none;
+}
+
+notebook > header tab {
+  color: @text_secondary;
+  background-color: @bg;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 7px 12px;
+}
+
+notebook > header tab:hover {
+  color: @platinum;
+  background-color: @hover;
+}
+
+notebook > header tab:checked {
+  color: @platinum;
+  background-color: @bg;
+  border-bottom: 2px solid @platinum;
+}
+
+/* ---------------------------------------------------------
+   20. Info bars
+--------------------------------------------------------- */
+
+infobar {
+  color: @text_primary;
+  background-color: @bg;
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+}
+
+infobar.info {
+  border-left: 2px solid @info;
+}
+
+infobar.warning {
+  border-left: 2px solid @warning;
+}
+
+infobar.error {
+  border-left: 2px solid @error;
+}
+
+infobar.question {
+  border-left: 2px solid @text_secondary;
+}
+
+/* ---------------------------------------------------------
+   21. Toolbars and statusbars
+--------------------------------------------------------- */
+
+toolbar {
+  color: @text_primary;
+  background-color: @bg;
+  border: none;
+  box-shadow: none;
+}
+
+toolbar button {
+  color: @text_secondary;
+  background-color: @bg;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+toolbar button:hover {
+  color: @platinum;
+  background-color: @hover;
+}
+
+toolbar button:active,
+toolbar button:checked {
+  color: @platinum;
+  background-color: @active;
+}
+
+statusbar {
+  color: @text_secondary;
+  background-color: @bg;
+  border-top: 1px solid @border_subtle;
+}
+
+/* ---------------------------------------------------------
+   22. Sidebars
+--------------------------------------------------------- */
+
+.sidebar,
+.sidebar view,
+.sidebar row,
+placessidebar,
+placessidebar list,
+placessidebar row {
+  color: @text_primary;
+  background-color: @bg;
+}
+
+.sidebar row:hover,
+placessidebar row:hover {
+  color: @platinum;
+  background-color: @hover;
+}
+
+.sidebar row:selected,
+placessidebar row:selected {
+  color: @platinum;
+  background-color: @selected;
+}
+
+/* ---------------------------------------------------------
+   23. Links
+--------------------------------------------------------- */
+
+*:link {
+  color: @text_secondary;
+}
+
+*:visited {
+  color: @text_muted;
+}
+
+*:link:hover {
+  color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   24. Focus and final states
+--------------------------------------------------------- */
+
+button:focus,
+entry:focus,
+spinbutton:focus,
+check:focus,
+radio:focus,
+switch:focus,
+scale:focus,
+combobox:focus,
+menuitem:focus,
+modelbutton:focus {
+  outline-color: @text_secondary;
+  outline-style: solid;
+  outline-width: 1px;
+  outline-offset: 1px;
+}
+
+*:backdrop {
+  text-shadow: none;
+  box-shadow: none;
+}
+
+button:disabled,
+entry:disabled,
+check:disabled,
+radio:disabled,
+scale:disabled {
+  box-shadow: none;
+}

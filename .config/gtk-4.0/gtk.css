@@ -1,0 +1,549 @@
+/* =========================================================
+   GRAPHITE GTK 4
+========================================================= */
+
+/* ---------------------------------------------------------
+   COLORS
+--------------------------------------------------------- */
+
+@define-color bg               #171A1C;
+@define-color bg_deep          #111315;
+
+@define-color surface          #1E2224;
+@define-color surface_raised   #262B2D;
+@define-color surface_elevated #2D3335;
+
+@define-color hover            #303638;
+@define-color active           #3A4244;
+@define-color selected         #3A4244;
+
+@define-color border_subtle    #353B3D;
+@define-color border           #454D50;
+
+@define-color text_primary     #CDD2D3;
+@define-color text_secondary   #A1A9AB;
+@define-color text_muted       #777F82;
+@define-color text_disabled    #626A6D;
+
+@define-color platinum         #E5E9E9;
+
+/* ---------------------------------------------------------
+   GLOBAL
+--------------------------------------------------------- */
+
+* {
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  outline-color: @platinum;
+  -gtk-secondary-caret-color: @platinum;
+}
+
+window,
+window.background {
+  background-color: @bg;
+  color: @text_primary;
+}
+
+:disabled {
+  color: @text_disabled;
+}
+
+/* ---------------------------------------------------------
+   TEXT
+--------------------------------------------------------- */
+
+label {
+  color: @text_primary;
+}
+
+.dim-label,
+.subtitle,
+.caption {
+  color: @text_secondary;
+}
+
+link {
+  color: @platinum;
+}
+
+link:hover {
+  color: @text_primary;
+}
+
+/* ---------------------------------------------------------
+   POPOVER
+--------------------------------------------------------- */
+
+popover.background {
+  background-color: transparent;
+  color: @text_primary;
+}
+
+popover.background > contents {
+  background-color: @surface_raised;
+  color: @text_primary;
+  border: 1px solid @border;
+  box-shadow: none;
+}
+
+popover.background > arrow {
+  background-color: @surface_raised;
+  border-color: @border;
+}
+
+/* ---------------------------------------------------------
+   BUTTONS
+--------------------------------------------------------- */
+
+button {
+  background-color: @bg;
+  color: @text_primary;
+  border: 1px solid @border_subtle;
+  min-height: 24px;
+  padding: 4px 10px;
+}
+
+button:hover {
+  background-color: @hover;
+  border-color: @border;
+}
+
+button:active,
+button:checked {
+  background-color: @active;
+  border-color: @border;
+  color: @platinum;
+}
+
+button:focus-visible {
+  outline: 1px solid @platinum;
+  outline-offset: 1px;
+}
+
+button:disabled {
+  background-color: @bg;
+  color: @text_disabled;
+  border-color: @border_subtle;
+}
+
+button.flat {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+button.flat:hover {
+  background-color: @hover;
+}
+
+button.flat:active,
+button.flat:checked {
+  background-color: @active;
+}
+
+button.suggested-action {
+  background-color: @selected;
+  color: @platinum;
+  border-color: @border;
+}
+
+button.suggested-action:hover {
+  background-color: @hover;
+}
+
+button.destructive-action {
+  background-color: @bg;
+  color: @text_primary;
+  border-color: @border;
+}
+
+/* ---------------------------------------------------------
+   ENTRIES
+--------------------------------------------------------- */
+
+entry,
+entry.search,
+entry.password,
+spinbutton {
+  background-color: @bg;
+  color: @text_primary;
+  border: 1px solid @border_subtle;
+  caret-color: @platinum;
+  padding: 5px 8px;
+}
+
+entry:focus,
+spinbutton:focus {
+  border-color: @platinum;
+}
+
+entry:focus-visible,
+spinbutton:focus-visible {
+  outline: 1px solid @platinum;
+  outline-offset: 1px;
+}
+
+entry:disabled,
+spinbutton:disabled {
+  background-color: @bg;
+  color: @text_disabled;
+}
+
+/* ---------------------------------------------------------
+   SELECTION
+--------------------------------------------------------- */
+
+selection {
+  background-color: @selected;
+  color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   CHECK / RADIO
+--------------------------------------------------------- */
+
+check,
+radio {
+  background-color: @bg;
+  color: @platinum;
+  border: 1px solid @border;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+check:hover,
+radio:hover {
+  background-color: @hover;
+  border-color: @platinum;
+}
+
+check:checked,
+radio:checked {
+  background-color: @selected;
+  border-color: @platinum;
+}
+
+check:disabled,
+radio:disabled {
+  background-color: @bg;
+  border-color: @border_subtle;
+  color: @text_disabled;
+}
+
+/* ---------------------------------------------------------
+   SWITCH
+--------------------------------------------------------- */
+
+switch {
+  background-color: @bg;
+  border: 1px solid @border;
+}
+
+switch:hover {
+  background-color: @hover;
+}
+
+switch:checked {
+  background-color: @selected;
+  border-color: @platinum;
+}
+
+switch slider {
+  background-color: @text_secondary;
+  border: 1px solid @border;
+}
+
+switch:checked slider {
+  background-color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   SCALE
+--------------------------------------------------------- */
+
+scale trough {
+  background-color: @bg;
+  border: 1px solid @border_subtle;
+  min-height: 4px;
+}
+
+scale highlight {
+  background-color: @selected;
+}
+
+scale slider {
+  background-color: @platinum;
+  border: 1px solid @border;
+  min-width: 12px;
+  min-height: 12px;
+}
+
+scale slider:hover {
+  background-color: @text_primary;
+}
+
+/* ---------------------------------------------------------
+   PROGRESS BAR
+--------------------------------------------------------- */
+
+progressbar trough {
+  background-color: @bg;
+  border: 1px solid @border_subtle;
+}
+
+progressbar progress {
+  background-color: @selected;
+}
+
+/* ---------------------------------------------------------
+   SCROLLBAR
+--------------------------------------------------------- */
+
+scrollbar {
+  background-color: @bg;
+}
+
+scrollbar trough {
+  background-color: @bg;
+}
+
+scrollbar slider {
+  background-color: @border;
+  min-width: 6px;
+  min-height: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: @text_secondary;
+}
+
+scrollbar slider:active {
+  background-color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   LISTS
+--------------------------------------------------------- */
+
+listview,
+list {
+  background-color: @bg;
+  color: @text_primary;
+}
+
+row {
+  color: @text_primary;
+}
+
+row:hover {
+  background-color: @hover;
+}
+
+row:selected {
+  background-color: @selected;
+  color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   GRID VIEW
+--------------------------------------------------------- */
+
+gridview {
+  background-color: @bg;
+  color: @text_primary;
+}
+
+gridview > child {
+  background-color: @bg;
+}
+
+gridview > child:hover {
+  background-color: @hover;
+}
+
+gridview > child:selected {
+  background-color: @selected;
+  color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   COLUMN VIEW
+--------------------------------------------------------- */
+
+columnview {
+  background-color: @bg;
+  color: @text_primary;
+}
+
+columnview > header {
+  background-color: @bg;
+  color: @text_secondary;
+  border-color: @border_subtle;
+}
+
+/* ---------------------------------------------------------
+   MENUS
+--------------------------------------------------------- */
+
+menubutton > button.toggle {
+  color: @text_primary;
+}
+
+popover.menu {
+  background-color: transparent;
+}
+
+popover.menu > contents {
+  background-color: @surface_raised;
+  color: @text_primary;
+  border: 1px solid @border;
+}
+
+popover.menu button.model {
+  background-color: transparent;
+  color: @text_primary;
+  border: none;
+}
+
+popover.menu button.model:hover {
+  background-color: @hover;
+  color: @platinum;
+}
+
+popover.menu button.model:active,
+popover.menu button.model:checked {
+  background-color: @active;
+  color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   TOOLTIP
+--------------------------------------------------------- */
+
+tooltip {
+  background-color: @surface_raised;
+  color: @text_primary;
+  border: 1px solid @border;
+}
+
+tooltip label {
+  color: @text_primary;
+}
+
+/* ---------------------------------------------------------
+   FRAMES
+--------------------------------------------------------- */
+
+frame {
+  background-color: @bg;
+  color: @text_primary;
+  border: 1px solid @border_subtle;
+}
+
+.card {
+  background-color: @surface;
+  color: @text_primary;
+}
+
+/* ---------------------------------------------------------
+   HEADERBAR
+--------------------------------------------------------- */
+
+headerbar {
+  background-color: @bg;
+  color: @text_primary;
+  border: none;
+  border-bottom: 1px solid @border_subtle;
+}
+
+headerbar button {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+headerbar button:hover {
+  background-color: @hover;
+}
+
+/* ---------------------------------------------------------
+   NAVIGATION SIDEBAR
+--------------------------------------------------------- */
+
+.navigation-sidebar {
+  background-color: @bg;
+  color: @text_primary;
+}
+
+.navigation-sidebar row:hover {
+  background-color: @hover;
+}
+
+.navigation-sidebar row:selected {
+  background-color: @selected;
+  color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   CALENDAR
+--------------------------------------------------------- */
+
+calendar {
+  background-color: @bg;
+  color: @text_primary;
+}
+
+calendar header {
+  background-color: @bg;
+  color: @text_secondary;
+}
+
+calendar button {
+  background-color: transparent;
+  border: none;
+}
+
+calendar button:hover {
+  background-color: @hover;
+}
+
+calendar label.day-number:selected {
+  background-color: @selected;
+  color: @platinum;
+}
+
+calendar label.today {
+  color: @platinum;
+}
+
+calendar label.other-month {
+  color: @text_muted;
+}
+
+/* ---------------------------------------------------------
+   TEXT VIEW
+--------------------------------------------------------- */
+
+textview.view {
+  background-color: @bg;
+  color: @text_primary;
+}
+
+textview.view text {
+  background-color: @bg;
+  color: @text_primary;
+}
+
+textview.view text selection {
+  background-color: @selected;
+  color: @platinum;
+}
+
+/* ---------------------------------------------------------
+   SEPARATORS
+--------------------------------------------------------- */
+
+separator {
+  background-color: @border_subtle;
+  min-width: 1px;
+  min-height: 1px;
+}

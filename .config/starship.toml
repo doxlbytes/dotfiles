@@ -1,0 +1,168 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """\
+[](fg:#3A4244)\
+$username\
+[](bg:#262B2D fg:#3A4244)\
+$directory\
+[](fg:#262B2D bg:#2D3335)\
+$git_branch\
+$git_status\
+[](fg:#2D3335 bg:#1E2224)\
+$c\
+$elixir\
+$elm\
+$golang\
+$gradle\
+$haskell\
+$java\
+$julia\
+$maven\
+$nodejs\
+$bun\
+$nim\
+$rust\
+$scala\
+[](fg:#1E2224 bg:#262B2D)\
+$docker_context\
+[](fg:#262B2D bg:#303638)\
+$time\
+[](fg:#303638)\
+$line_break\
+$character\
+"""
+add_newline = false
+
+[username]
+show_always = true
+style_user = "bg:#3A4244 fg:#E5E9E9"
+style_root = "bg:#3A4244 fg:#E5E9E9"
+format = '[$user ]($style)'
+disabled = false
+
+[os]
+style = "bg:#3A4244 fg:#E5E9E9"
+disabled = true
+
+[directory]
+style = "bg:#262B2D fg:#E5E9E9"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[c]
+symbol = " "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[docker_context]
+symbol = " "
+style = "bg:#262B2D fg:#CDD2D3"
+format = '[ $symbol $context ]($style)'
+
+[elixir]
+symbol = " "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[elm]
+symbol = " "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[git_branch]
+symbol = ""
+style = "bg:#2D3335 fg:#E5E9E9"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bg:#2D3335 fg:#A1A9AB"
+format = '[$all_status$ahead_behind ]($style)'
+
+[golang]
+symbol = " "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[gradle]
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[haskell]
+symbol = " "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[java]
+symbol = " "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[jj_bookmark]
+symbol = ""
+style = "bg:#2D3335 fg:#E5E9E9"
+format = '[ $symbol $bookmark(@$remote)$diverged( \\(+$overflow_count others\\)) ]($style)'
+
+[jj_status]
+style = "bg:#2D3335 fg:#A1A9AB"
+format = '[$all ]($style)'
+
+[julia]
+symbol = " "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[maven]
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[bun]
+symbol = ""
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[nim]
+symbol = "󰆥 "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[rust]
+symbol = ""
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[scala]
+symbol = " "
+style = "bg:#1E2224 fg:#CDD2D3"
+format = '[ $symbol ($version) ]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:#303638 fg:#E5E9E9"
+format = '[   $time ]($style)'
+
+[character]
+success_symbol = "[ ▶ ](#A6AEAB)"
+error_symbol = "[ ▶ ](#626A6C)"
+
+vimcmd_symbol = "[ ◀ ](#858E8C)"
+vimcmd_replace_one_symbol = "[ ◀ ](#858E8C)"
+vimcmd_replace_symbol = "[ ◀ ](#858E8C)"
+vimcmd_visual_symbol = "[ ◀ ](#858E8C)"

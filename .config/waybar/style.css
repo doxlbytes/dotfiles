@@ -1,0 +1,215 @@
+/* ---------- Palette ---------- */
+
+@define-color bg              #171A1C;
+@define-color bg-deep         #111315;
+@define-color surface         #1E2224;
+@define-color surface-raised  #262B2D;
+@define-color elevated        #2D3335;
+
+@define-color border-subtle   #353B3D;
+@define-color border          #454D50;
+@define-color divider         #454D50;
+@define-color hover           #303638;
+@define-color active          #3A4244;
+@define-color selected        #3A4244;
+
+@define-color text            #CDD2D3;
+@define-color text-secondary  #A1A9AB;
+@define-color text-muted      #777F82;
+@define-color text-disabled   #626A6D;
+@define-color platinum        #E5E9E9;
+
+/* =========================================================
+ * Global
+ * ========================================================= */
+
+* {
+  font-family: "Iosevka Nerd Font Propo";
+  font-size: 14px;
+  font-weight: 500;
+
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background: @bg;
+  color: @text;
+  border: none;
+}
+
+/* =========================================================
+ * Workspaces
+ * ========================================================= */
+
+#workspaces {
+  background: transparent;
+}
+
+#workspaces button {
+  padding: 2px 7px;
+  margin: 4px 0 4px 5px;
+
+  background: transparent;
+  color: @text-secondary;
+
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#workspaces button label {
+  color: inherit;
+}
+
+#workspaces button:hover {
+  background: @hover;
+  color: @platinum;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  background: @platinum;
+  color: @bg-deep;
+}
+
+#workspaces button.active label,
+#workspaces button.focused label {
+  color: @bg-deep;
+}
+
+#workspaces button.urgent {
+  background: @text-secondary;
+  color: @bg-deep;
+}
+
+#workspaces button.urgent label {
+  color: @bg-deep;
+}
+
+/* =========================================================
+ * Modules
+ * ========================================================= */
+
+#submap,
+#battery,
+#bluetooth,
+#network,
+#cpu,
+#memory,
+#tray,
+#volume {
+  padding: 3px 7px;
+  margin: 3px 7px 3px 0;
+
+  background: @surface;
+  color: @text;
+
+  border: 1px solid @border-subtle;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#battery {
+  color: @text;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @platinum;
+}
+
+#battery.warning {
+  color: @text-secondary;
+}
+
+#battery.critical:not(.charging) {
+  color: @platinum;
+  border-color: @text-muted;
+}
+
+#network.disconnected {
+  color: @text-muted;
+}
+
+#bluetooth.disabled {
+  color: @text-muted;
+}
+
+#cpu,
+#memory {
+  color: @text;
+}
+
+#submap {
+  background: @platinum;
+  color: @bg-deep;
+  border-color: @platinum;
+}
+
+/* =========================================================
+ * Volume Slider
+ * ========================================================= */
+
+#pulseaudio-slider {
+  padding: 0;
+  margin: 0 0 0 6px;
+}
+
+#pulseaudio-slider slider {
+  all: unset;
+
+  min-height: 0;
+  min-width: 0;
+
+  opacity: 0;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+#pulseaudio-slider trough {
+  min-height: 6px;
+  min-width: 65px;
+
+  background: @border;
+  border: none;
+  border-radius: 0;
+}
+
+#pulseaudio-slider highlight {
+  min-width: 8px;
+
+  background: @platinum;
+  border: none;
+  border-radius: 0;
+}
+
+/* =========================================================
+ * Media
+ * ========================================================= */
+
+#media {
+  color: @text;
+  margin: 4px 0 4px 50px;
+}
+
+/* =========================================================
+ * Tooltip
+ * ========================================================= */
+
+tooltip {
+  background: @surface;
+  color: @text;
+
+  border: 1px solid @border;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+tooltip label {
+  color: @text;
+}

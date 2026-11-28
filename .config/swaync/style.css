@@ -1,0 +1,947 @@
+/* ==========================================================================
+ * SWAYNC
+ * ========================================================================== */
+
+/* ==========================================================================
+ * 01. PALETTE
+ * ========================================================================== */
+
+@define-color bg_deep          #111315;
+@define-color bg               #171a1c;
+@define-color surface          #1e2224;
+@define-color surface_raised   #262b2d;
+@define-color surface_elevated #2d3335;
+
+@define-color border_subtle    #353b3d;
+@define-color border           #454d50;
+@define-color divider          #454d50;
+
+@define-color hover            #303638;
+@define-color active           #3a4244;
+@define-color selected         #3a4244;
+
+@define-color text             #cdd2d3;
+@define-color text_secondary   #a1a9ab;
+@define-color text_muted       #777f82;
+@define-color text_disabled    #626a6d;
+@define-color platinum         #e5e9e9;
+
+/* ==========================================================================
+ * 02. GLOBAL
+ * ========================================================================== */
+
+* {
+  font-family: "Iosevka Nerd Font";
+  font-size: 11px;
+  font-weight: 500;
+
+  color: @text;
+
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+
+  -gtk-icon-shadow: none;
+  -gtk-icon-effect: none;
+}
+
+.background {
+  background-color: @bg;
+  color: @text;
+}
+
+*:disabled {
+  color: @text_disabled;
+}
+
+*:selected {
+  background-color: @selected;
+  color: @platinum;
+}
+
+*:focus {
+  outline: none;
+}
+
+/* ==========================================================================
+ * 03. SCROLLBARS
+ * ========================================================================== */
+
+scrollbar {
+  background-color: transparent;
+  border: none;
+  min-width: 5px;
+  min-height: 5px;
+}
+
+scrollbar trough {
+  background-color: transparent;
+  border: none;
+}
+
+scrollbar slider {
+  background-color: @border;
+  border: none;
+  min-width: 4px;
+  min-height: 4px;
+}
+
+scrollbar slider:hover {
+  background-color: @text_secondary;
+}
+
+scrollbar slider:active {
+  background-color: @platinum;
+}
+
+/* ==========================================================================
+ * 04. BUTTONS
+ * ========================================================================== */
+
+button {
+  background-image: none;
+  background-color: @surface;
+  color: @text;
+
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+
+  box-shadow: none;
+  text-shadow: none;
+
+  transition:
+    background-color 150ms ease-in-out,
+    color 150ms ease-in-out,
+    border-color 150ms ease-in-out;
+}
+
+button:hover {
+  background-image: none;
+  background-color: @hover;
+  color: @platinum;
+  border-color: @border;
+}
+
+button:active,
+button:checked {
+  background-image: none;
+  background-color: @active;
+  color: @platinum;
+  border-color: @text_secondary;
+}
+
+button:disabled {
+  background-color: @surface;
+  color: @text_disabled;
+  border-color: @border_subtle;
+}
+
+button:focus {
+  border-color: @text_secondary;
+}
+
+/* Close button */
+
+.close-button {
+  min-width: 20px;
+  min-height: 20px;
+
+  margin: 8px;
+  padding: 0;
+
+  background-color: @surface;
+  color: @text;
+
+  border: 1px solid @border_subtle;
+}
+
+.close-button:hover {
+  background-color: @hover;
+  color: @platinum;
+  border-color: @border;
+}
+
+/* ==========================================================================
+ * 05. NOTIFICATIONS
+ * ========================================================================== */
+
+.notification-row {
+  background-color: transparent;
+  color: @text;
+}
+
+.notification-row:focus,
+.notification-group:focus {
+  background-color: transparent;
+}
+
+.notification-row .notification-background {
+  margin: 0 6px 0 0;
+  background-color: transparent;
+}
+
+.notification-row .notification-background .notification {
+  padding: 2px;
+
+  background-color: @bg;
+  color: @text;
+
+  border: 1px solid @border_subtle;
+  border-left-width: 3px;
+  border-radius: 0;
+
+  box-shadow: none;
+
+  transition:
+    background-color 150ms ease-in-out,
+    border-color 150ms ease-in-out;
+}
+
+.notification-row:hover .notification-background .notification {
+  background-color: @surface;
+  border-color: @border;
+}
+
+/* Priority */
+
+.notification-row .notification-background .notification.low {
+  border-left-color: @text_muted;
+}
+
+.notification-row .notification-background .notification.normal {
+  border-left-color: @text_secondary;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-left-color: @platinum;
+}
+
+/* Default action */
+
+.notification-default-action {
+  margin: 0;
+  padding: 4px;
+
+  background-color: transparent;
+  background-image: none;
+  color: @text;
+
+  border: none;
+  border-radius: 0;
+
+  box-shadow: none;
+
+  transition: background-color 150ms ease-in-out;
+}
+
+.notification-default-action:hover {
+  background-color: @hover;
+  color: @platinum;
+}
+
+.notification-default-action:active {
+  background-color: @active;
+}
+
+.notification-default-action:not(:only-child) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* ==========================================================================
+ * 06. NOTIFICATION CONTENT
+ * ========================================================================== */
+
+.notification-content {
+  padding: 0;
+
+  background-color: transparent;
+  color: @text;
+
+  border: none;
+  border-radius: 0;
+}
+
+.notification-content .image {
+  margin: 0 7px 0 0;
+
+  -gtk-icon-size: 30px;
+  -gtk-icon-filter: none;
+}
+
+.notification-content .app-icon {
+  margin: 6px;
+
+  -gtk-icon-size: 16px;
+  -gtk-icon-filter: none;
+  -gtk-icon-shadow: none;
+}
+
+.notification-content .text-box {
+  background-color: transparent;
+}
+
+.notification-content .text-box label {
+  background-color: transparent;
+  color: @text;
+
+  filter: none;
+  text-shadow: none;
+}
+
+/* Summary */
+
+.notification-content .text-box .summary {
+  color: @platinum;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Time */
+
+.notification-content .text-box .time {
+  margin-right: 12px;
+
+  color: @text_muted;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Body */
+
+.notification-content .text-box .body {
+  color: @text_secondary;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* Images and progress */
+
+.notification-content progressbar {
+  margin-top: 5px;
+}
+
+.notification-content .body-image {
+  margin-top: 5px;
+
+  background-color: transparent;
+  -gtk-icon-filter: none;
+}
+
+/* ==========================================================================
+ * 07. INLINE REPLY
+ * ========================================================================== */
+
+.notification-content .inline-reply {
+  margin-top: 6px;
+}
+
+.notification-content .inline-reply .inline-reply-entry {
+  min-height: 26px;
+  padding: 4px 7px;
+
+  background-color: @surface;
+  color: @text;
+
+  border: 1px solid @border;
+  border-radius: 0;
+
+  caret-color: @platinum;
+  box-shadow: none;
+}
+
+.notification-content .inline-reply .inline-reply-entry:focus {
+  background-color: @surface_raised;
+  border-color: @text_secondary;
+}
+
+.notification-content .inline-reply .inline-reply-button {
+  margin-left: 5px;
+  padding: 3px 8px;
+
+  background-color: @surface;
+  color: @text;
+
+  border: 1px solid @border;
+  border-radius: 0;
+}
+
+.notification-content .inline-reply .inline-reply-button:hover {
+  background-color: @hover;
+  color: @platinum;
+}
+
+.notification-content .inline-reply .inline-reply-button:disabled {
+  background-color: @surface;
+  color: @text_disabled;
+  border-color: @border_subtle;
+}
+
+/* ==========================================================================
+ * 08. NOTIFICATION ACTIONS
+ * ========================================================================== */
+
+.notification-alt-actions {
+  padding: 4px;
+
+  background-color: transparent;
+
+  border: none;
+  border-radius: 0;
+}
+
+.notification-action {
+  margin: 4px;
+  padding: 0;
+}
+
+.notification-action > button {
+  min-height: 24px;
+  padding: 2px 7px;
+
+  background-color: @surface;
+  color: @text;
+
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+
+  font-size: 11px;
+}
+
+.notification-action > button:hover {
+  background-color: @hover;
+  color: @platinum;
+  border-color: @border;
+}
+
+.notification-action > button:active {
+  background-color: @active;
+}
+
+/* ==========================================================================
+ * 09. NOTIFICATION GROUPS
+ * ========================================================================== */
+
+.notification-group {
+  background-color: transparent;
+  transition: opacity 200ms ease-in-out;
+}
+
+.notification-group .notification-group-close-button .close-button {
+  margin: 12px 20px;
+}
+
+.notification-group .notification-group-headers,
+.notification-group .notification-group-buttons {
+  margin: 0 16px;
+  color: @text;
+}
+
+.notification-group .notification-group-headers {
+  min-width: 10px;
+  min-height: 10px;
+}
+
+.notification-group .notification-group-headers .notification-group-icon {
+  margin: 5px 5px 5px 0;
+
+  color: @text_secondary;
+  font-size: 11px;
+  font-weight: 700;
+
+  -gtk-icon-size: 20px;
+}
+
+.notification-group .notification-group-headers .notification-group-header {
+  color: @platinum;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.notification-group .notification-group-buttons {
+  margin: 5px;
+}
+
+.notification-group.collapsed.not-expanded {
+  opacity: 1;
+}
+
+.notification-group.collapsed .notification-row .notification {
+  background-color: @bg;
+}
+
+.notification-group.collapsed
+  .notification-row:not(:last-child)
+  .notification-action,
+.notification-group.collapsed
+  .notification-row:not(:last-child)
+  .notification-default-action {
+  opacity: 1;
+}
+
+.notification-group.collapsed:hover
+  .notification-row:not(:only-child)
+  .notification {
+  background-color: @surface_raised;
+}
+
+/* ==========================================================================
+ * 10. CONTROL CENTER
+ * ========================================================================== */
+
+.control-center {
+  padding: 0;
+
+  background-color: @bg;
+  color: @text;
+
+  border: 1px solid @border;
+  border-radius: 0;
+
+  box-shadow: none;
+}
+
+.control-center .control-center-list {
+  background-color: transparent;
+}
+
+.control-center .control-center-list-placeholder {
+  background-color: transparent;
+  color: @text_muted;
+  opacity: 1;
+}
+
+.control-center .control-center-list .notification {
+  background-color: transparent;
+}
+
+.control-center .control-center-list .notification .notification-default-action,
+.control-center .control-center-list .notification .notification-action {
+  transition: background-color 150ms ease-in-out;
+}
+
+.control-center
+  .control-center-list
+  .notification
+  .notification-default-action:hover,
+.control-center .control-center-list .notification .notification-action:hover {
+  background-color: @hover;
+}
+
+/* ==========================================================================
+ * 11. FLOATING NOTIFICATIONS
+ * ========================================================================== */
+
+.blank-window,
+.floating-notifications {
+  background-color: transparent;
+}
+
+.floating-notifications .notification {
+  background-color: @bg;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+ * 12. TITLE WIDGET
+ * ========================================================================== */
+
+.widget-title {
+  margin: 0;
+  padding: 0;
+
+  background-color: transparent;
+}
+
+.widget-title > label {
+  margin: 8px;
+
+  color: @platinum;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.widget-title > button {
+  min-height: 24px;
+  margin: 8px;
+  padding: 2px 10px;
+
+  background-color: @surface;
+  color: @text;
+
+  border: 1px solid @border;
+  border-radius: 0;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.widget-title > button:hover {
+  background-color: @hover;
+  color: @platinum;
+  border-color: @text_secondary;
+}
+
+/* ==========================================================================
+ * 13. COMMON WIDGETS
+ * ========================================================================== */
+
+.widget-dnd,
+.widget-label,
+.widget-volume,
+.widget-slider,
+.widget-backlight {
+  margin: 8px;
+}
+
+.widget-dnd label,
+.widget-label > label {
+  color: @text;
+  font-size: 11px;
+}
+
+/* ==========================================================================
+ * 14. DO NOT DISTURB
+ * ========================================================================== */
+
+.widget-dnd {
+  background-color: transparent;
+}
+
+.widget-dnd label {
+  margin: 8px;
+  color: @text;
+}
+
+.widget-dnd switch {
+  min-width: 35px;
+  min-height: 15px;
+  margin: 8px;
+
+  background-color: @surface;
+
+  border: 1px solid @border;
+  border-radius: 0;
+
+  box-shadow: none;
+}
+
+.widget-dnd switch:checked {
+  background-color: @active;
+  border-color: @text_secondary;
+}
+
+.widget-dnd switch slider {
+  min-width: 13px;
+  min-height: 13px;
+  margin: 1px;
+
+  background-color: @platinum;
+
+  border: 1px solid @border;
+  border-radius: 0;
+
+  box-shadow: none;
+}
+
+/* ==========================================================================
+ * 15. MPRIS
+ * ========================================================================== */
+
+.widget-mpris {
+  margin: 5px;
+  background-color: transparent;
+}
+
+.widget-mpris .widget-mpris-player {
+  margin: 5px;
+  padding: 0;
+
+  background-color: @surface;
+  color: @text;
+
+  border: 1px solid @border;
+  border-radius: 0;
+
+  box-shadow: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-background {
+  filter: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 14px;
+
+  background-color: rgba(17, 19, 21, 0.78);
+  border-radius: 0;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay button {
+  min-width: 24px;
+  min-height: 24px;
+
+  background-color: transparent;
+  color: @text;
+
+  border: none;
+  border-radius: 0;
+
+  box-shadow: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay button:hover {
+  background-color: @hover;
+  color: @platinum;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay button:disabled {
+  color: @text_disabled;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art {
+  -gtk-icon-size: 50px;
+  -gtk-icon-filter: none;
+
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title {
+  color: @platinum;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-subtitle {
+  color: @text_secondary;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button {
+  margin: 2px;
+  color: @text;
+}
+
+.widget-mpris > box > button {
+  background-color: transparent;
+  color: @text;
+  border: none;
+}
+
+.widget-mpris > box > button:hover {
+  background-color: @hover;
+  color: @platinum;
+}
+
+.widget-mpris > box > button:disabled {
+  color: @text_disabled;
+}
+
+/* ==========================================================================
+ * 16. BUTTON GRID
+ * ========================================================================== */
+
+.widget-buttons-grid {
+  margin: 8px;
+  padding: 8px;
+
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.widget-buttons-grid flowboxchild {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.widget-buttons-grid flowboxchild > button {
+  min-height: 30px;
+  min-width: 30px;
+
+  background-color: @surface;
+  color: @text;
+
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+
+  transition:
+    background-color 150ms ease-in-out,
+    border-color 150ms ease-in-out;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background-color: @hover;
+  color: @platinum;
+  border-color: @border;
+}
+
+.widget-buttons-grid flowboxchild > button:checked {
+  background-color: @active;
+  color: @platinum;
+  border-color: @text_secondary;
+}
+
+/* ==========================================================================
+ * 17. MENUBAR
+ * ========================================================================== */
+
+.widget-menubar {
+  background-color: transparent;
+}
+
+.widget-menubar > .menu-button-bar > .start {
+  margin-left: 8px;
+}
+
+.widget-menubar > .menu-button-bar > .end {
+  margin-right: 8px;
+}
+
+.widget-menubar > .menu-button-bar .widget-menubar-container button {
+  margin: 0 4px;
+}
+
+.widget-menubar > revealer {
+  margin-top: 8px;
+}
+
+.widget-menubar > revealer button {
+  min-height: 26px;
+  margin: 8px;
+  margin-top: 0;
+  padding: 3px 8px;
+}
+
+/* ==========================================================================
+ * 18. VOLUME
+ * ========================================================================== */
+
+.widget-volume {
+  padding: 8px;
+  background-color: transparent;
+}
+
+.widget-volume row {
+  background-color: transparent;
+}
+
+.widget-volume row image {
+  -gtk-icon-size: 24px;
+  -gtk-icon-filter: none;
+}
+
+.per-app-volume {
+  margin: 0 8px 8px;
+  padding: 4px 8px 8px;
+
+  background-color: @surface;
+
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+}
+
+.per-app-volume label {
+  color: @text_secondary;
+}
+
+/* ==========================================================================
+ * 19. SLIDERS
+ * ========================================================================== */
+
+.widget-slider {
+  padding: 8px;
+  background-color: transparent;
+}
+
+.widget-slider label {
+  color: @text;
+  font-size: 11px;
+}
+
+scale {
+  min-height: 16px;
+  background-color: transparent;
+}
+
+scale trough {
+  min-height: 4px;
+
+  background-color: @surface_elevated;
+
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+}
+
+scale highlight {
+  background-color: @text_secondary;
+  border: none;
+  border-radius: 0;
+}
+
+scale slider {
+  min-width: 10px;
+  min-height: 16px;
+
+  background-color: @platinum;
+
+  border: 1px solid @border;
+  border-radius: 0;
+
+  box-shadow: none;
+}
+
+scale slider:hover {
+  background-color: @text;
+  border-color: @platinum;
+}
+
+scale slider:active {
+  background-color: @platinum;
+}
+
+/* ==========================================================================
+ * 20. BACKLIGHT
+ * ========================================================================== */
+
+.widget-backlight {
+  padding: 8px;
+  background-color: transparent;
+}
+
+/* ==========================================================================
+ * 21. INHIBITORS
+ * ========================================================================== */
+
+.widget-inhibitors {
+  background-color: transparent;
+}
+
+.widget-inhibitors > label {
+  margin: 8px;
+
+  color: @text_secondary;
+  font-size: 11px;
+}
+
+.widget-inhibitors > button {
+  min-height: 24px;
+  margin: 8px;
+  padding: 2px 8px;
+
+  background-color: @surface;
+  color: @text;
+
+  border: 1px solid @border_subtle;
+  border-radius: 0;
+}
+
+.widget-inhibitors > button:hover {
+  background-color: @hover;
+  color: @platinum;
+  border-color: @border;
+}

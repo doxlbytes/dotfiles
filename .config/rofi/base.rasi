@@ -1,0 +1,123 @@
+
+* {
+    font: "Iosevka Nerd Font 11";
+    background-color: transparent;
+    text-color: @fg1;
+    margin: 0px;
+    padding: 0px;
+    spacing: 0px;
+}
+
+/* Window */
+window {
+    location: south;
+    y-offset: 0px;
+    width: 480px;
+    border: 1px;
+    border-radius: 0px;
+    border-color: @bordercolor;
+    background-color: @bg0;
+}
+
+/* Main */
+mainbox {
+    padding: 12px;
+    background-color: @bg0;
+}
+
+/* Search */
+inputbar {
+    background-color: @bg1;
+    border: 1px;
+    border-color: @bordercolor;
+    border-radius: 0px;
+    padding: 8px 16px;
+    spacing: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @fg2;
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @fg3;
+    text-color: @platinum;
+    cursor-color: @platinum;
+}
+
+/* Message */
+message {
+    margin: 12px 0px 0px;
+    border: 1px;
+    border-color: @bordercolor;
+    border-radius: 0px;
+    background-color: @bg3;
+}
+
+textbox {
+    padding: 8px 24px;
+    text-color: @fg1;
+}
+
+/* List */
+listview {
+    background-color: transparent;
+    margin: 12px 0px 0px;
+    lines: 8;
+    columns: 1;
+    fixed-height: false;
+}
+
+/* Elements */
+element {
+    padding: 8px 16px;
+    spacing: 8px;
+    border: 1px;
+    border-color: transparent;
+    border-radius: 0px;
+    background-color: transparent;
+    text-color: @fg1;
+}
+
+element normal.normal,
+element alternate.normal,
+element normal.active,
+element alternate.active {
+    background-color: transparent;
+    text-color: @fg1;
+}
+
+element selected.normal,
+element selected.active {
+    background-color: @selected;
+    border-color: @bordercolor;
+    text-color: @platinum;
+}
+
+/* Icons */
+element-icon {
+    size: 1.2em;
+}
+
+element-text {
+    text-color: inherit;
+}
+
+/* Scrollbar */
+scrollbar {
+    handle-width: 4px;
+    handle-color: @divider;
+    background-color: transparent;
+}
+
+/* Tooltip */
+tooltip {
+    background-color: @bg1;
+    text-color: @fg1;
+    border: 1px;
+    border-color: @bordercolor;
+    border-radius: 0px;
+}
+

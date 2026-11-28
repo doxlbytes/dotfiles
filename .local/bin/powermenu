@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+PROCESS="quickshell -p $HOME/.config/quickshell/powermenu"
+
+if pgrep -af "quickshell -p $HOME/.config/quickshell/powermenu" | grep -v grep >/dev/null; then
+    pkill -f "quickshell -p $HOME/.config/quickshell/powermenu"
+else
+    quickshell -p "$HOME/.config/quickshell/powermenu" &
+fi

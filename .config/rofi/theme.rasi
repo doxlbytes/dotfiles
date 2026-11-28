@@ -1,0 +1,25 @@
+* {
+    /* Background */
+    bg0: #171A1C;
+    bg1: #1E2224;
+    bg2: #454D50;
+    bg3: #262B2D;
+
+    /* Foreground */
+    fg0: #777F82;
+    fg1: #CDD2D3;
+    fg2: #A1A9AB;
+    fg3: #777F82;
+
+    /* Accent */
+    platinum: #E5E9E9;
+
+    /* UI */
+    divider: #454D50;
+    hover: #303638;
+    selected: #3A4244;
+    bordercolor: #353B3D;
+}
+
+@import "base.rasi"
+
