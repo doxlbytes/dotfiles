@@ -8,8 +8,6 @@ Personal dotfiles for Arch Linux.
 - Shell: Zsh
 - Terminal: Kitty
 - Editor: Neovim
-- Theme: Graphite
-- Font: Iosevka Nerd Font
 
 ## Contents
 
