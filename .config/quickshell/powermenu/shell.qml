@@ -1,4 +1,3 @@
-
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -30,7 +29,7 @@ ShellRoot {
     ]
 
     // ---------------------------------------------------------
-    // palette
+    // Palette
     // ---------------------------------------------------------
 
     readonly property color bg: "#171A1C"
@@ -65,11 +64,48 @@ ShellRoot {
     }
 
     // ---------------------------------------------------------
+    // IPC
+    // ---------------------------------------------------------
+
+    IpcHandler {
+        target: "powermenu"
+
+        function toggle(): void {
+            if (menu.visible)
+                root.closeMenu()
+            else
+                root.openMenu()
+        }
+
+        function open(): void {
+            root.openMenu()
+        }
+
+        function close(): void {
+            root.closeMenu()
+        }
+    }
+
+    // ---------------------------------------------------------
     // General helpers
     // ---------------------------------------------------------
 
+    function openMenu() {
+        if (busy)
+            return
+
+        confirming = false
+        pendingAction = ""
+        pendingLabel = ""
+        selectedIndex = 0
+        statusMessage = ""
+
+        menu.visible = true
+        Qt.callLater(() => panel.forceActiveFocus())
+    }
+
     function closeMenu() {
-        Qt.quit()
+        menu.visible = false
     }
 
     function cancelConfirmation() {
@@ -174,8 +210,6 @@ ShellRoot {
             return
         }
 
-        // Hyprland 0.57.2
-        // Direct IPC command, verified in the user's session.
         if (target === "hyprland") {
             logoutProcess.command = [
                 "/usr/bin/hyprctl",
@@ -244,6 +278,7 @@ ShellRoot {
         id: menu
 
         title: "Power Menu"
+        visible: false
         width: 480
         height: 520
         color: root.bg
@@ -527,10 +562,5 @@ ShellRoot {
                 }
             }
         }
-
-        Component.onCompleted: {
-            Qt.callLater(() => panel.forceActiveFocus())
-        }
     }
 }
-
