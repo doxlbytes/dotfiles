@@ -5,8 +5,9 @@
 local terminal = "kitty"
 local fileManager = "thunar"
 local menu = "pkill rofi ||rofi -show drun"
-local browser = "librewolf"
+local browser = "~/.local/bin/open-default-browser"
 local codeEditor = "zeditor"
+local powermenu = "~/.local/bin/powermenu"
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -21,7 +22,7 @@ hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(codeEditor))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
-hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("~/.local/bin/powermenu"))
+hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd(powermenu))
 hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
