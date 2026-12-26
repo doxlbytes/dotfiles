@@ -1,0 +1,206 @@
+/**
+ * @name system24 — Graphite
+ * @description TUI-style Discord theme with a refined graphite palette.
+ * @author refact0r
+ * @version 2.1.0
+ * @source https://github.com/refact0r/system24
+ */
+
+/* import theme modules */
+@import url("https://refact0r.github.io/system24/build/system24.css");
+
+body {
+  /* font */
+  --font: "Iosevka Nerd Font";
+  --code-font: "Iosevka Nerd Font";
+  font-weight: 400;
+  letter-spacing: -0.05ch;
+
+  /* sizes */
+  --gap: 12px;
+  --divider-thickness: 4px;
+  --border-thickness: 2px;
+  --border-hover-transition: 0.2s ease;
+
+  /* animation */
+  --animations: on;
+  --list-item-transition: 0.2s ease;
+  --dms-icon-svg-transition: 0.4s ease;
+
+  /* top bar */
+  --top-bar-height: var(--gap);
+  --top-bar-button-position: titlebar;
+  --top-bar-title-position: off;
+  --subtle-top-bar-title: off;
+
+  /* window controls */
+  --custom-window-controls: off;
+  --window-control-size: 14px;
+
+  /* dms */
+  --custom-dms-icon: off;
+  --dms-icon-svg-url: url("");
+  --dms-icon-svg-size: 90%;
+  --dms-icon-color-before: var(--icon-subtle);
+  --dms-icon-color-after: var(--white);
+  --custom-dms-background: off;
+  --dms-background-image-url: url("");
+  --dms-background-image-size: cover;
+  --dms-background-color: var(--bg-2);
+
+  /* background image */
+  --background-image: off;
+  --background-image-url: url("");
+
+  /* transparency */
+  --transparency-tweaks: off;
+  --remove-bg-layer: off;
+  --panel-blur: off;
+  --blur-amount: 12px;
+  --bg-floating: var(--bg-3);
+
+  /* other */
+  --small-user-panel: on;
+
+  /* unrounding */
+  --unrounding: on;
+  --round-pfp: off;
+  --remove-pfp-decor: off;
+
+  /* styling */
+  --custom-spotify-bar: on;
+  --ascii-titles: on;
+  --ascii-loader: system24;
+
+  /* panel labels */
+  --panel-labels: on;
+  --label-color: var(--text-muted);
+  --label-font-weight: 500;
+}
+
+/* =========================================================
+   GRAPHITE COLOR SYSTEM
+   ========================================================= */
+
+:root {
+  --colors: on;
+
+  /* -----------------------------------------------------
+       TEXT
+       ----------------------------------------------------- */
+
+  --text-0: #171a1c;
+  --text-1: #e5e9e9;
+  --text-2: #cdd2d3;
+  --text-3: #a1a9ab;
+  --text-4: #777f82;
+  --text-5: #626a6d;
+
+  /* -----------------------------------------------------
+       BACKGROUND
+       ----------------------------------------------------- */
+
+  --bg-1: #353b3d;
+  --bg-2: #262b2d;
+  --bg-3: #1e2224;
+  --bg-4: #171a1c;
+
+  --hover: #303638;
+  --active: #3a4244;
+  --active-2: #454d50;
+
+  --message-hover: var(--hover);
+
+  /* -----------------------------------------------------
+       ACCENT — PLATINUM
+       ----------------------------------------------------- */
+
+  --accent-1: #e5e9e9;
+  --accent-2: #cdd2d3;
+  --accent-3: #a1a9ab;
+  --accent-4: #cdd2d3;
+  --accent-5: #e5e9e9;
+
+  --accent-new: #777f82;
+
+  /* -----------------------------------------------------
+       MESSAGE STATES
+       ----------------------------------------------------- */
+
+  --mention: linear-gradient(
+    to right,
+    color-mix(in srgb, #a1a9ab 10%, transparent) 40%,
+    transparent
+  );
+
+  --mention-hover: linear-gradient(
+    to right,
+    color-mix(in srgb, #a1a9ab 5%, transparent) 40%,
+    transparent
+  );
+
+  --reply: linear-gradient(
+    to right,
+    color-mix(in srgb, #cdd2d3 10%, transparent) 40%,
+    transparent
+  );
+
+  --reply-hover: linear-gradient(
+    to right,
+    color-mix(in srgb, #cdd2d3 5%, transparent) 40%,
+    transparent
+  );
+
+  /* -----------------------------------------------------
+       STATUS INDICATORS — MONOCHROME
+       ----------------------------------------------------- */
+
+  --online: #cdd2d3;
+  --dnd: #777f82;
+  --idle: #a1a9ab;
+  --streaming: #e5e9e9;
+  --offline: #626a6d;
+
+  /* -----------------------------------------------------
+       BORDERS
+       ----------------------------------------------------- */
+
+  --border-light: #303638;
+  --border: #3a4244;
+  --border-hover: #a1a9ab;
+  --button-border: #353b3d;
+
+  /* -----------------------------------------------------
+       BASE COLORS — NEUTRAL GRAYSCALE
+       ----------------------------------------------------- */
+
+  --red-1: #e5e9e9;
+  --red-2: #cdd2d3;
+  --red-3: #a1a9ab;
+  --red-4: #777f82;
+  --red-5: #626a6d;
+
+  --green-1: #e5e9e9;
+  --green-2: #cdd2d3;
+  --green-3: #a1a9ab;
+  --green-4: #777f82;
+  --green-5: #626a6d;
+
+  --blue-1: #e5e9e9;
+  --blue-2: #cdd2d3;
+  --blue-3: #a1a9ab;
+  --blue-4: #777f82;
+  --blue-5: #626a6d;
+
+  --yellow-1: #e5e9e9;
+  --yellow-2: #cdd2d3;
+  --yellow-3: #a1a9ab;
+  --yellow-4: #777f82;
+  --yellow-5: #626a6d;
+
+  --purple-1: #e5e9e9;
+  --purple-2: #cdd2d3;
+  --purple-3: #a1a9ab;
+  --purple-4: #777f82;
+  --purple-5: #626a6d;
+}
