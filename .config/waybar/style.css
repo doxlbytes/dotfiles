@@ -1,3 +1,4 @@
+
 /* ---------- Palette ---------- */
 
 @define-color bg              #171A1C;
@@ -34,10 +35,20 @@
   text-shadow: none;
 }
 
+/* Floating Waybar container */
+
 window#waybar {
-  background: @bg;
+  background: transparent;
   color: @text;
   border: none;
+}
+
+window#waybar > box {
+  background: @bg;
+  color: @text;
+  border: 1px solid @border-subtle;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* =========================================================
@@ -213,3 +224,4 @@ tooltip {
 tooltip label {
   color: @text;
 }
+

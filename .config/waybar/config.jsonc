@@ -1,43 +1,57 @@
+
 {
     "layer": "top",
+    "position": "top",
+    "height": 30,
+    "margin-top": 6,
+    "margin-left": 6,
+    "margin-right": 6,
+    "exclusive": true,
+
     "modules-left": ["ext/workspaces"],
     "modules-center": ["clock"],
     "modules-right": ["tray", "hyprland/submap", "group/volume", "battery", "bluetooth", "network", "cpu", "memory"],
+
     "hyprland/window": {
         "max-length": 50
     },
+
     "battery": {
         "interval": 60,
         "format": "{capacity}% {icon}",
         "format-icons": {
             "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
             "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
-        },
+        }
     },
+
     "bluetooth": {
-      "format": "",
-      "format-disabled": "󰂲",
-      "format-connected": " {num_connections}",
-      "tooltip-format": "Bluetooth\nStatus: {status}",
-      "tooltip-format-connected": "Bluetooth\nStatus: Connected\nDevices: {num_connections}\n\n{device_enumerate}",
-      "tooltip-format-enumerate-connected": "  {device_alias}\n  {device_address}",
-      "on-click": "blueman-manager"
+        "format": "",
+        "format-disabled": "󰂲",
+        "format-connected": " {num_connections}",
+        "tooltip-format": "Bluetooth\nStatus: {status}",
+        "tooltip-format-connected": "Bluetooth\nStatus: Connected\nDevices: {num_connections}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "  {device_alias}\n  {device_address}",
+        "on-click": "blueman-manager"
     },
+
     "cpu": {
         "interval": 10,
         "format": " {usage}%",
         "max-length": 10
     },
+
     "memory": {
         "interval": 10,
         "format": " {used:0.1f}G",
         "tooltip-format": "{used:0.1f}G/{total:0.1f}G used"
     },
+
     "network": {
         "format": "",
         "format-wifi": "",
         "format-ethernet": "",
-        "format-disconnected": "󰤭", //An empty format will hide the module.
+        "format-disconnected": "󰤭",
         "tooltip-format": "{ifname} via {gwaddr} 󰊗",
         "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
         "tooltip-format-ethernet": "{ifname} ",
@@ -47,16 +61,15 @@
     },
 
     "clock": {
-       	"format": "{:%H:%M}",
+        "format": "{:%H:%M}",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
             "format": {
                 "today": "<span color='#ffffff'><b>{}</b></span>"
             }
         },
-	"on-click": "swaync-client -t"
+        "on-click": "swaync-client -t"
     },
-
 
     "pulseaudio": {
         "format": "{volume}% {icon}",
@@ -68,21 +81,25 @@
         "ignored-sinks": ["Easy Effects Sink"],
         "on-click": "pavucontrol"
     },
+
     "pulseaudio/slider": {
         "min": 0,
         "max": 100,
         "orientation": "horizontal"
     },
+
     "group/volume": {
-      "orientation": "horizontal",
-      "modules": [
-        "pulseaudio",
-        "pulseaudio/slider"
-      ]
+        "orientation": "horizontal",
+        "modules": [
+            "pulseaudio",
+            "pulseaudio/slider"
+        ]
     },
+
     "tray": {
-    "icon-size": 16,
-    "spacing": 8,
-    "show-passive-items": true
+        "icon-size": 16,
+        "spacing": 8,
+        "show-passive-items": true
     }
 }
+
